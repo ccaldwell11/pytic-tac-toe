@@ -78,5 +78,7 @@ while True:
     replay = input("Play again? (y/n): ").strip().lower()
 
     if replay != 'y':
-        print(f"Final score:\nX\'s: {score['X']} wins\nO\'s: {score['O']} wins")
+        print(f"Final score:")
+        print(f"X: {score['X']} win{'s' if score['X'] != 1 else ''}")
+        print(f"O: {score['O']} win{'s' if score['O'] != 1 else ''}")
         break  #exit overall game loop
