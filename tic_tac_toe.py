@@ -3,10 +3,11 @@ player = 'X' #flag
 
 #keypad display
 def showBoard():
-    print('Choose a spot')
+    print('--------')
     print(f'{board[0]}, {board[1]}, {board[2]}')
     print(f'{board[3]}, {board[4]}, {board[5]}')
     print(f'{board[6]}, {board[7]}, {board[8]}')
+    print('--------')
 
 #winning/tie logic *
 #similar to chess. want this to be dynamic - 8:47pm
@@ -21,16 +22,19 @@ def checkWin(board, player):
     for row in range(3):
         if(checkLine(row * 3, row * 3 + 1, row * 3 + 2)):
             print(f'=={player}\'s won!==')
+            showBoard()
             return True
 
     for col in range(3):
         if(checkLine(col, col + 3, col + 6)):
             print(f'=={player}\'s won!==')
+            showBoard()
             return True
 
     # for diag
     if checkLine(0, 4, 8) or checkLine(2, 4, 6):
         print(f'=={player}\'s won!==')
+        showBoard()
         return True
 
     #check each col.
@@ -45,23 +49,26 @@ def checkWin(board, player):
 #prompt next move
 #show updated board
 #repeat until win or tie
-
-for spot in board:
+turn = 0
+while turn < 9:
     #show board
     showBoard()
 
     #user input to update display
     print(f'Current player - {player}')
-    userInput = input()
+    userInput = input('Choose a spot (number):')
+    print('------------------------')
 
     #ensure marked indexes aren't overtaken*
     if board[int(userInput) - 1] == 'X' or board[int(userInput) - 1] == 'O':
-        print("That spot is already taken. Choose another one.")
-        continue #!
+        print("**That spot is already taken. Choose another one.**")
+        continue #need to give turn back
 
     board[int(userInput) - 1] = player
 
     if checkWin(board, player): break
+
+    turn += 1
 
     #switch player
     if player == 'X':
