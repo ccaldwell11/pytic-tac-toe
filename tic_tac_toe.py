@@ -20,17 +20,17 @@ def checkWin(board, player):
     # 2 | 6 7 8 (2 * 3, (2*3) + 1 )
     for row in range(3):
         if(checkLine(row * 3, row * 3 + 1, row * 3 + 2)):
-            print(f'{player} won!')
+            print(f'=={player}\'s won!==')
             return True
 
     for col in range(3):
         if(checkLine(col, col + 3, col + 6)):
-            print(f'{player} won!')
+            print(f'=={player}\'s won!==')
             return True
 
     # for diag
     if checkLine(0, 4, 8) or checkLine(2, 4, 6):
-        print(f'{player} won!')
+        print(f'=={player}\'s won!==')
         return True
 
     #check each col.
@@ -39,7 +39,6 @@ def checkWin(board, player):
 
 
 
-#ensure marked indexes aren't overtaken*
 
 
 #show board
@@ -54,9 +53,15 @@ for spot in board:
     #user input to update display
     print(f'Current player - {player}')
     userInput = input()
+
+    #ensure marked indexes aren't overtaken*
+    if board[int(userInput) - 1] == 'X' or board[int(userInput) - 1] == 'O':
+        print("That spot is already taken. Choose another one.")
+        continue #!
+
     board[int(userInput) - 1] = player
 
-    checkWin(board, player)
+    if checkWin(board, player): break
 
     #switch player
     if player == 'X':
