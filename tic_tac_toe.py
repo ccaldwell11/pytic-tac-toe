@@ -1,6 +1,7 @@
 #show board
 #let board = [1, 2, 3]
 board = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+player = 'O' #flag
 
 #keypad display
 def showBoard():
@@ -14,7 +15,15 @@ showBoard()
 
 #user input to update display
 userInput = input()
-board[int(userInput)] = 'X'
+board[int(userInput) - 1] = player
+
+#switch player
+if player == 'X':
+    player = 'O'
+else:
+    player = 'X'
+
+
 
 
 #ensure marked indexes aren't overtaken*
